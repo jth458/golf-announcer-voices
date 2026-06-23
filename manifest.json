@@ -1,0 +1,41 @@
+{
+  "description": "Locked golf-broadcast announcer voices for Dia TTS voice cloning. Voice identity comes from the reference .flac (used as audio_prompt) + its transcript. Seeds are NOT guaranteed reproducible on this GPU (CUDA non-determinism), so the winning_sample mp3s are the kept artifacts; when generating new dialogue, roll seeds per line and keep the clean takes.",
+  "model": "nari-labs/Dia-1.6B-0626",
+  "compute_dtype": "float16",
+  "settings": {
+    "cfg_scale": 3.5,
+    "temperature": 1.35,
+    "top_p": 0.86,
+    "cfg_filter_top_k": 40,
+    "max_tokens": 1500
+  },
+  "announcers": {
+    "jim_golf": {
+      "persona": "Dry, classic British golf commentator",
+      "source_dataset": "MushanW/GLOBE",
+      "speaker_id": "S_009785",
+      "accent": "England English",
+      "age": "fifties",
+      "license": "CC0-1.0",
+      "reference_audio": "jim_golf_reference.flac",
+      "reference_transcript": "gore was promoted to partnership and the firm was renamed smiths and gore.",
+      "winning_sample": "jim_golf_winning_sample_seed740.mp3",
+      "winning_seed": 740,
+      "test_line": "That is tidy. Not spectacular, perhaps, but precisely the sort of shot that keeps a round alive."
+    },
+    "bob_chip": {
+      "persona": "American ex-pro, more heart and emotion",
+      "source_dataset": "MushanW/GLOBE",
+      "speaker_id": "S_000097",
+      "accent": "United States English",
+      "age": "thirties",
+      "license": "CC0-1.0",
+      "reference_audio": "bob_chip_reference.flac",
+      "reference_transcript": "similarities between pottery among different sites is a trait commonly looked for by archaeologists.",
+      "winning_sample": "bob_chip_winning_sample_seed1168.mp3",
+      "winning_seed": 1168,
+      "test_line": "Come on now. He stayed with it, trusted the swing, and that ball is all over the flag."
+    }
+  },
+  "cloning_recipe": "For each speaker, build the audio_prompt with: ffmpeg -i <reference>.flac -ar 44100 -ac 1 prompt.wav. Generation text = '[S1] <reference_transcript>\\n[S1] <your line>'. Call model.generate(text, audio_prompt=prompt.wav, **settings). For two-speaker dialogue, concatenate the two prompt wavs and label them [S1]/[S2] in the prompt transcript, as in generate_jim_bob_clone_matrix.py."
+}
